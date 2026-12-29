@@ -34,4 +34,7 @@ tasas que el INE publica) y van marcados `(p)` y sombreados.
 ## Actualizar (cada trimestre)
 
 1. En `populi-mercado-laboral`: `bash scripts/00_correr_todo.sh` (baja el trimestre nuevo, valida, recalcula y escribe `data/` aquí).
+   Para un solo trimestre: bajar su zip, agregar el enlace a `fuentes/enlaces_ine_ece.json`, mover `indicadores/ind_AM*.parquet` a un
+   respaldo (así se recalcula el año móvil) y correr los pasos 02, 03, 05, 06, 08, 08b, 09, 10 y 11. Comparar los JSON antes y
+   después: solo puede cambiar el trimestre nuevo. Rehacer los pasos 12 (estimación de 2020) no hace falta.
 2. Probar: `python -m http.server 8123 --bind 127.0.0.1` en `Proyectos/` y `python -I pruebas/probar.py` + `pruebas/estados.py`.

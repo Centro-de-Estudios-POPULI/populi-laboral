@@ -431,10 +431,12 @@
     }
     function lectura() {
       var nac = val(NAC), fil = ordenadas(), n = fil.length; if (!n) return '';
+      // dentro de una frase la cifra ya va entre paréntesis: lo referencial se dice con palabras
+      var enFrase = function (c) { return cal(c) === 1 ? fmt(val(c)) + T(', referencial', ', indicative') : cifraTxt(c); };
       var a = fil[0], z = fil[n - 1], peores = fil.filter(function (x) { return peor(x.v, nac); });
-      var t = T('En ' + med().larga + ', el rango va de <strong>' + z.c + '</strong> (' + cifraTxt(z.c) + ') a <strong>' + a.c + '</strong> (' + cifraTxt(a.c) + '); Bolivia: ' + fmt(nac) + '. ' +
+      var t = T('En ' + med().larga + ', el rango va de <strong>' + z.c + '</strong> (' + enFrase(z.c) + ') a <strong>' + a.c + '</strong> (' + enFrase(a.c) + '); Bolivia: ' + fmt(nac) + '. ' +
         '<strong>' + peores.length + ' de ' + n + '</strong> departamentos están peor que el promedio del país.',
-        'Range for ' + med().larga + ': from <strong>' + z.c + '</strong> (' + cifraTxt(z.c) + ') to <strong>' + a.c + '</strong> (' + cifraTxt(a.c) + '); Bolivia: ' + fmt(nac) + '. ' +
+        'Range for ' + med().larga + ': from <strong>' + z.c + '</strong> (' + enFrase(z.c) + ') to <strong>' + a.c + '</strong> (' + enFrase(a.c) + '); Bolivia: ' + fmt(nac) + '. ' +
         '<strong>' + peores.length + ' of ' + n + '</strong> departments fare worse than the national average.');
       var sc = val('Santa Cruz');
       if (sc != null) t += ' Santa Cruz: ' + cifraTxt('Santa Cruz') + ' (' + dif(sc - nac) + ').';

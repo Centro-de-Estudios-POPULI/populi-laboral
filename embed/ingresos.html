@@ -166,8 +166,8 @@
         var a = L.haceUnAnio(K, i), d = a >= 0 ? cambio(y, S('ylab_med')[a]) : null;
         var b19 = ['2019-T1', '2019-T2', '2019-T3', '2019-T4'].map(function (q) { return S('ylab_med')[K.indexOf(q)]; }).filter(function (x) { return x != null; });
         var p19 = b19.length ? b19.reduce(function (s, x) { return s + x; }, 0) / b19.length : null, d19 = cambio(y, p19);
-        txt = T('La mitad de los ocupados ' + L.de(estado.ambito) + ' gana menos de <strong>' + L.bs(y) + '</strong> al mes (en bolivianos de hoy).',
-          'Half of the employed in ' + L.lugar(estado.ambito) + ' earn less than <strong>' + L.bs(y) + '</strong> a month (in today\'s bolivianos).');
+        txt = T('La mitad de los ocupados ' + L.de(estado.ambito) + ' gana menos de <strong>' + L.bs(y) + '</strong> al mes (en ' + L.base(M).largo + ').',
+          'Half of the employed in ' + L.lugar(estado.ambito) + ' earn less than <strong>' + L.bs(y) + '</strong> a month (in ' + L.base(M).largo + ').');
         if (d != null) txt += T(' En un año, el ingreso mediano real ' + (Math.abs(d) < 0.5 ? 'casi no cambia' : (d < 0 ? 'cae ' : 'sube ') + PM.pct(Math.abs(d), 1)) + '.',
           ' In a year, real median income ' + (Math.abs(d) < 0.5 ? 'is almost unchanged' : (d < 0 ? 'is down ' : 'is up ') + PM.pct(Math.abs(d), 1)) + '.');
         if (d19 != null && K[i] > '2019-T4') txt += T(' Frente al promedio de 2019 está <strong>' + PM.pct(Math.abs(d19), 0) + (d19 < 0 ? ' abajo' : ' arriba') + '</strong>.',
